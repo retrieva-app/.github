@@ -29,13 +29,7 @@ concentration/SPOF analysis, exit strategy, surveillance and audit-readiness.
 
 ## Architecture
 
-```
-Browser ─▶ Next.js BFF (retrieva) ─▶ Express/Drizzle API (retrieva-backend) ─┐
-                                        │  system of record + orchestration   │
-                                        │                                     ▼
-            Postgres 17 · Qdrant · Redis · R2                  CrewAI A2A crew (retrieva-assessment-crew)
-            (relational · evidence vectors · jobs · files)      clause-mapper → gap-analyst → control-scorer
-```
+![Retrieva — System Architecture](https://raw.githubusercontent.com/retrieva-app/.github/main/profile/architecture.png)
 
 The ICT **arrangement** is the regulated fact (a star schema: legal entity × business function × provider
 × service); the Register of Information is a **projection** of that graph, not a maintained form.
