@@ -53,5 +53,7 @@ The ICT **arrangement** is the regulated fact (a star schema: legal entity × bu
 ## Documentation
 
 The shared docs site, the cross-cutting OpenWiki, and the BMAD stories live in the
-[documentation](https://github.com/retrieva-app/documentation) repo — start at `openwiki/index.md` there.
+[documentation](https://github.com/retrieva-app/documentation) repo — start at
+[`documentation/openwiki/index.md`](https://github.com/retrieva-app/documentation/tree/main/documentation/openwiki)
+there, or browse the OpenWiki on the [published docs site](https://retrieva-app.github.io/documentation/openwiki).
 `retrieva-backend` additionally carries its own code-adjacent `openwiki/` next to the code it describes.
