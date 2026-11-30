@@ -23,9 +23,10 @@ concentration/SPOF analysis, exit strategy, surveillance and audit-readiness.
 
 | Repository | What it is | Stack |
 |---|---|---|
-| **[retrieva](https://github.com/retrieva-app/retrieva)** | Frontend (BFF) + product docs + the product OpenWiki | Next.js 16 · React · TypeScript |
-| **[retrieva-backend](https://github.com/retrieva-app/retrieva-backend)** | System of record + API + AI assessment orchestration | Express 5 · TypeScript · Drizzle · Postgres 17 · Qdrant |
+| **[retrieva](https://github.com/retrieva-app/retrieva)** | Frontend (BFF) + product UI | Next.js 16 · React · TypeScript |
+| **[retrieva-backend](https://github.com/retrieva-app/retrieva-backend)** | System of record + API + AI assessment orchestration (carries its own code-adjacent OpenWiki) | Express 5 · TypeScript · Drizzle · Postgres 17 · Qdrant |
 | **[retrieva-assessment-crew](https://github.com/retrieva-app/retrieva-assessment-crew)** | Multi-agent gap-analysis crew over A2A | Python · CrewAI |
+| **[documentation](https://github.com/retrieva-app/documentation)** | The shared docs site + the cross-cutting OpenWiki (frontend/crew/workspace) + BMAD stories | Docusaurus · OpenWiki (OKF v0.2) |
 
 ## Architecture
 
@@ -44,10 +45,13 @@ The ICT **arrangement** is the regulated fact (a star schema: legal entity × bu
   findings carry deterministic, source-grounded citations.
 - **Evidence intelligence** — PDF/scan OCR, per-arrangement RAG, source documents retained in object
   storage (DORA audit retention).
-- **Agent-ready docs** — every repo ships an [OpenWiki](https://docs.langchain.com/oss/openwiki/overview)
-  (`openwiki/`, OKF v0.2) with **Grounded Claims** tracked to versioned source evidence.
+- **Agent-ready docs** — an [OpenWiki](https://docs.langchain.com/oss/openwiki/overview) (OKF v0.2) with
+  **Grounded Claims** tracked to versioned source evidence: the cross-cutting wiki lives in the
+  [documentation](https://github.com/retrieva-app/documentation) repo, and `retrieva-backend` keeps its own
+  code-adjacent `openwiki/`.
 
 ## Documentation
 
-Each repository carries human docs (`docs/`) **and** an agent knowledge layer (`openwiki/`) — start at a
-repo's `openwiki/index.md`.
+The shared docs site, the cross-cutting OpenWiki, and the BMAD stories live in the
+[documentation](https://github.com/retrieva-app/documentation) repo — start at `openwiki/index.md` there.
+`retrieva-backend` additionally carries its own code-adjacent `openwiki/` next to the code it describes.
